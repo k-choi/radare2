@@ -1,0 +1,351 @@
+NAME=pdgs
+FILE=-
+EXPECT=<<EOF
+6502:LE:16:default
+65C02:LE:16:default
+6805:BE:16:default
+6809:BE:16:default
+80251:BE:24:default
+80390:BE:24:default
+8051:BE:16:default
+8051:BE:24:cip-51
+8051:BE:24:mx51
+AARCH64:BE:32:ilp32
+AARCH64:BE:64:v8A
+AARCH64:LE:32:ilp32
+AARCH64:LE:64:AppleSilicon
+AARCH64:LE:64:v8A
+ARM:BE:32:Cortex
+ARM:BE:32:v4
+ARM:BE:32:v4t
+ARM:BE:32:v5
+ARM:BE:32:v5t
+ARM:BE:32:v6
+ARM:BE:32:v7
+ARM:BE:32:v8
+ARM:BE:32:v8-m
+ARM:BE:32:v8T
+ARM:LE:32:Cortex
+ARM:LE:32:v4
+ARM:LE:32:v4t
+ARM:LE:32:v5
+ARM:LE:32:v5t
+ARM:LE:32:v6
+ARM:LE:32:v7
+ARM:LE:32:v8
+ARM:LE:32:v8-m
+ARM:LE:32:v8T
+ARM:LEBE:32:v7LEInstruction
+ARM:LEBE:32:v8LEInstruction
+BPF:LE:32:default
+DATA:BE:64:default
+DATA:LE:64:default
+Dalvik:LE:32:DEX_Android10
+Dalvik:LE:32:DEX_Android11
+Dalvik:LE:32:DEX_Android12
+Dalvik:LE:32:DEX_Android13
+Dalvik:LE:32:DEX_Base
+Dalvik:LE:32:DEX_KitKat
+Dalvik:LE:32:DEX_Lollipop
+Dalvik:LE:32:DEX_Nougat
+Dalvik:LE:32:DEX_Oreo
+Dalvik:LE:32:DEX_Pie
+Dalvik:LE:32:Marshmallow
+Dalvik:LE:32:ODEX_KitKat
+Dalvik:LE:32:default
+H6309:BE:16:default
+Hexagon:LE:32:default
+JVM:BE:32:default
+Loongarch:LE:32:ilp32d
+Loongarch:LE:32:ilp32f
+Loongarch:LE:64:lp64d
+Loongarch:LE:64:lp64f
+M16C/60:LE:16:default
+M16C/80:LE:16:default
+M8C:BE:16:default
+MCS96:LE:16:default
+MIPS:BE:32:16e
+MIPS:BE:32:R6
+MIPS:BE:32:default
+MIPS:BE:32:micro
+MIPS:BE:64:16e
+MIPS:BE:64:64-32R6addr
+MIPS:BE:64:64-32addr
+MIPS:BE:64:R6
+MIPS:BE:64:default
+MIPS:BE:64:micro
+MIPS:BE:64:micro64-32addr
+MIPS:LE:32:16e
+MIPS:LE:32:R6
+MIPS:LE:32:default
+MIPS:LE:32:micro
+MIPS:LE:64:16e
+MIPS:LE:64:64-32R6addr
+MIPS:LE:64:64-32addr
+MIPS:LE:64:R6
+MIPS:LE:64:default
+MIPS:LE:64:micro
+MIPS:LE:64:micro64-32addr
+PowerPC:BE:32:4xx
+PowerPC:BE:32:MPC8270
+PowerPC:BE:32:QUICC
+PowerPC:BE:32:default
+PowerPC:BE:32:e500
+PowerPC:BE:32:e500mc
+PowerPC:BE:64:64-32addr
+PowerPC:BE:64:A2-32addr
+PowerPC:BE:64:A2ALT
+PowerPC:BE:64:A2ALT-32addr
+PowerPC:BE:64:VLE-32addr
+PowerPC:BE:64:VLEALT-32addr
+PowerPC:BE:64:default
+PowerPC:LE:32:4xx
+PowerPC:LE:32:QUICC
+PowerPC:LE:32:default
+PowerPC:LE:32:e500
+PowerPC:LE:32:e500mc
+PowerPC:LE:64:64-32addr
+PowerPC:LE:64:A2-32addr
+PowerPC:LE:64:A2ALT
+PowerPC:LE:64:A2ALT-32addr
+PowerPC:LE:64:default
+RISCV:LE:32:AndeStar_v5
+RISCV:LE:32:default
+RISCV:LE:64:default
+STM8:BE:16:default
+STM8:BE:24:default
+SuperH:BE:32:SH-1
+SuperH:BE:32:SH-2
+SuperH:BE:32:SH-2A
+TI_MSP430:LE:16:default
+TI_MSP430X:LE:32:default
+V850:LE:32:default
+V850:LE:32:v850e3v5
+Xtensa:BE:32:default
+Xtensa:LE:32:default
+avr32:BE:32:default
+avr8:LE:16:atmega256
+avr8:LE:16:default
+avr8:LE:16:extended
+avr8:LE:24:xmega
+eBPF:BE:64:default
+eBPF:LE:64:default
+sBPF:LE:64:default
+sparc:BE:32:default
+sparc:BE:64:default
+tricore:LE:32:default
+tricore:LE:32:tc172x
+tricore:LE:32:tc176x
+tricore:LE:32:tc29x
+x86:LE:16:Protected Mode
+x86:LE:16:Real Mode
+x86:LE:32:System Management Mode
+x86:LE:32:default
+x86:LE:64:compat32
+x86:LE:64:default
+z180:LE:16:default
+z182:LE:16:default
+z80:LE:16:default
+z8401x:LE:16:default
+EOF
+CMDS=<<EOF
+pdgs
+EOF
+RUN
+
+NAME=dalvik_sleigh_id
+FILE=-
+EXPECT=<<EOF
+Dalvik:LE:32:DEX_Base:
+EOF
+CMDS=<<EOF
+e asm.arch=dalvik
+pdgss
+EOF
+RUN
+
+NAME=pdgsd
+FILE=bins/elf/crackme0x05
+EXPECT=<<EOF
+push ebp
+mov ebp, esp
+sub esp, 0x88
+and esp, 0xfffffff0
+mov eax, 0
+add eax, 0xf
+add eax, 0xf
+shr eax, 4
+-----
+0x08048540: PUSH EBP
+    (unique,0x41500,4) = COPY EBP
+    ESP = INT_SUB ESP, 0x4
+0x08048541: MOV EBP,ESP
+    EBP = COPY ESP
+0x08048543: SUB ESP,0x88
+    CF = INT_LESS ESP, 0x88
+    OF = INT_SBORROW ESP, 0x88
+    ESP = INT_SUB ESP, 0x88
+    SF = INT_SLESS ESP, 0x0
+    ZF = INT_EQUAL ESP, 0x0
+    (unique,0x49800,4) = INT_AND ESP, 0xff
+    (unique,0x49900,1) = POPCOUNT (unique,0x49800,4)
+    (unique,0x49a00,1) = INT_AND (unique,0x49900,1), 0x1
+    PF = INT_EQUAL (unique,0x49a00,1), 0x0
+0x08048549: AND ESP,0xfffffff0
+    CF = COPY 0x0
+    OF = COPY 0x0
+    ESP = INT_AND ESP, 0xfffffff0
+    SF = INT_SLESS ESP, 0x0
+    ZF = INT_EQUAL ESP, 0x0
+    (unique,0x49800,4) = INT_AND ESP, 0xff
+    (unique,0x49900,1) = POPCOUNT (unique,0x49800,4)
+    (unique,0x49a00,1) = INT_AND (unique,0x49900,1), 0x1
+    PF = INT_EQUAL (unique,0x49a00,1), 0x0
+0x0804854c: MOV EAX,0x0
+    EAX = COPY 0x0
+0x08048551: ADD EAX,0xf
+    CF = INT_CARRY EAX, 0xf
+    OF = INT_SCARRY EAX, 0xf
+    EAX = INT_ADD EAX, 0xf
+    SF = INT_SLESS EAX, 0x0
+    ZF = INT_EQUAL EAX, 0x0
+    (unique,0x49800,4) = INT_AND EAX, 0xff
+    (unique,0x49900,1) = POPCOUNT (unique,0x49800,4)
+    (unique,0x49a00,1) = INT_AND (unique,0x49900,1), 0x1
+    PF = INT_EQUAL (unique,0x49a00,1), 0x0
+0x08048554: ADD EAX,0xf
+    CF = INT_CARRY EAX, 0xf
+    OF = INT_SCARRY EAX, 0xf
+    EAX = INT_ADD EAX, 0xf
+    SF = INT_SLESS EAX, 0x0
+    ZF = INT_EQUAL EAX, 0x0
+    (unique,0x49800,4) = INT_AND EAX, 0xff
+    (unique,0x49900,1) = POPCOUNT (unique,0x49800,4)
+    (unique,0x49a00,1) = INT_AND (unique,0x49900,1), 0x1
+    PF = INT_EQUAL (unique,0x49a00,1), 0x0
+0x08048557: SHR EAX,0x4
+    (unique,0xa1f00,4) = INT_AND 0x4, 0x1f
+    (unique,0xa2000,4) = COPY EAX
+    EAX = INT_RIGHT EAX, (unique,0xa1f00,4)
+    (unique,0x4d300,1) = INT_EQUAL (unique,0xa1f00,4), 0x0
+    (unique,0x4d400,4) = INT_SUB (unique,0xa1f00,4), 0x1
+    (unique,0x4d500,4) = INT_RIGHT (unique,0xa2000,4), (unique,0x4d400,4)
+    (unique,0x4d600,4) = INT_AND (unique,0x4d500,4), 0x1
+    (unique,0x4d700,1) = INT_NOTEQUAL (unique,0x4d600,4), 0x0
+    (unique,0x0,1) = COPY (unique,0x4d300,1)
+    (unique,0x100,1) = INT_MULT (unique,0x0,1), CF
+    (unique,0x200,1) = BOOL_NEGATE (unique,0x4d300,1)
+    (unique,0x300,1) = COPY (unique,0x200,1)
+    (unique,0x400,1) = INT_MULT (unique,0x300,1), (unique,0x4d700,1)
+    CF = INT_OR (unique,0x100,1), (unique,0x400,1)
+    (unique,0x4d800,1) = INT_EQUAL (unique,0xa1f00,4), 0x1
+    (unique,0x4d900,1) = INT_SLESS (unique,0xa2000,4), 0x0
+    (unique,0x0,1) = COPY (unique,0x4d800,1)
+    (unique,0x100,1) = INT_MULT (unique,0x0,1), 0x0
+    (unique,0x200,1) = BOOL_NEGATE (unique,0x4d800,1)
+    (unique,0x300,1) = COPY (unique,0x200,1)
+    (unique,0x400,1) = INT_MULT (unique,0x300,1), (unique,0x4d900,1)
+    OF = INT_OR (unique,0x100,1), (unique,0x400,1)
+    (unique,0x49d00,1) = INT_NOTEQUAL (unique,0xa1f00,4), 0x0
+    (unique,0x49f00,1) = INT_SLESS EAX, 0x0
+    (unique,0x4a000,1) = BOOL_NEGATE (unique,0x49d00,1)
+    (unique,0x4a100,1) = INT_AND (unique,0x4a000,1), SF
+    (unique,0x4a200,1) = INT_AND (unique,0x49d00,1), (unique,0x49f00,1)
+    SF = INT_OR (unique,0x4a100,1), (unique,0x4a200,1)
+    (unique,0x4a500,1) = INT_EQUAL EAX, 0x0
+    (unique,0x4a600,1) = BOOL_NEGATE (unique,0x49d00,1)
+    (unique,0x4a700,1) = INT_AND (unique,0x4a600,1), ZF
+    (unique,0x4a800,1) = INT_AND (unique,0x49d00,1), (unique,0x4a500,1)
+    ZF = INT_OR (unique,0x4a700,1), (unique,0x4a800,1)
+    (unique,0x4aa00,4) = INT_AND EAX, 0xff
+    (unique,0x4ab00,1) = POPCOUNT (unique,0x4aa00,4)
+    (unique,0x4ac00,1) = INT_AND (unique,0x4ab00,1), 0x1
+    (unique,0x4ae00,1) = INT_EQUAL (unique,0x4ac00,1), 0x0
+    (unique,0x4af00,1) = BOOL_NEGATE (unique,0x49d00,1)
+    (unique,0x4b000,1) = INT_AND (unique,0x4af00,1), PF
+    (unique,0x4b100,1) = INT_AND (unique,0x49d00,1), (unique,0x4ae00,1)
+    PF = INT_OR (unique,0x4b000,1), (unique,0x4b100,1)
+EOF
+CMDS=<<EOF
+s main
+pi 8
+?e -----
+pdgsd 8~!STORE
+EOF
+RUN
+
+NAME=comments
+FILE=bins/elf/crackme0x05
+EXPECT=<<EOF
+
+uint main(int argc,char **argv,char **envp)
+
+{
+    int32_t var_78h;
+    
+    //main starts here
+    //printf call here
+    sym.imp.printf("IOLI Crackme Level 0x05\n");
+    sym.imp.printf("Password: ");
+    //scanf call here
+    sym.imp.scanf(0x80486b2,&var_78h);
+    sym.check(&var_78h);
+    //main returns here
+    return 0;
+}
+
+EOF
+CMDS=<<EOF
+CCu base64:bWFpbiBzdGFydHMgaGVyZQ== @ 0x08048540
+CCu base64:cHJpbnRmIGNhbGwgaGVyZQ== @ 0x08048566
+CCu base64:bWFpbiByZXR1cm5zIGhlcmU= @ 0x0804859b
+CCu base64:bm90aGluZyB0byBzZWUgaGVyZQ== @ 0x0804859c
+CCu base64:c2NhbmYgY2FsbCBoZXJl @ 0x08048585
+s main
+af
+pdg
+EOF
+RUN
+
+NAME=strings
+FILE=bins/strings
+CMDS=<<EOF
+aaa
+afvt arg1 char16_t * @ sym.use_utf16
+pdg @ main
+EOF
+EXPECT=<<EOF
+
+ulong main(int argc,char **argv,char **envp)
+
+{
+    sym.imp.puts("Hello this is a regular string\n");
+    sym.use_utf16(L"Henlo completely obsolete encoding\n");
+    sym.imp.fputws(L"This is a wiiiiiiiiiiiide string\n",_reloc.stdout);
+    return 0;
+}
+
+EOF
+RUN
+
+NAME=strings
+FILE=bins/strings
+CMDS=<<EOF
+aaa
+afvt arg1 char16_t * @ sym.use_utf16
+pdg @ main
+EOF
+EXPECT=<<EOF
+
+ulong main(int argc,char **argv,char **envp)
+
+{
+    sym.imp.puts("Hello this is a regular string\n");
+    sym.use_utf16(L"Henlo completely obsolete encoding\n");
+    sym.imp.fputws(L"This is a wiiiiiiiiiiiide string\n",_reloc.stdout);
+    return 0;
+}
+
+EOF
+RUN
+

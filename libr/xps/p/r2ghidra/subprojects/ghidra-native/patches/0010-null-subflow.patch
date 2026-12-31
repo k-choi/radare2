@@ -1,0 +1,14 @@
+diff --git a/src/decompiler/subflow.cc b/src/decompiler/subflow.cc
+index d49ca38..88ba2cc 100644
+--- a/src/decompiler/subflow.cc
++++ b/src/decompiler/subflow.cc
+@@ -67,6 +67,9 @@ SubvariableFlow::ReplaceVarnode *SubvariableFlow::setReplacement(Varnode *vn,uin
+ 
+ {
+   ReplaceVarnode *res;
++  if (vn == nullptr) {
++    return nullptr;
++  }
+   if (vn->isMark()) {		// Already seen before
+     map<Varnode *,ReplaceVarnode>::iterator iter;
+     iter = varmap.find(vn);
