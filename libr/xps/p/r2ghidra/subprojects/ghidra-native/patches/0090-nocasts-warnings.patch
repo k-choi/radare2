@@ -1,0 +1,20 @@
+diff --git a/src/decompiler/printc.cc b/src/decompiler/printc.cc
+index e319f2c..12c4b6b 100644
+--- a/src/decompiler/printc.cc
++++ b/src/decompiler/printc.cc
+@@ -3454,6 +3454,7 @@ void PrintC::emitCommentFuncHeader(const Funcdata *fd)
+       emitLineComment(1,comm);
+     }
+   }
++/*
+   if (option_nocasts) {
+     if (extralinebreak)
+       emit->tagLine();
+@@ -3462,6 +3463,7 @@ void PrintC::emitCommentFuncHeader(const Funcdata *fd)
+     emitLineComment(0,&comm);
+     extralinebreak = true;
+   }
++*/
+   if (extralinebreak)
+     emit->tagLine();		// Extra linebreak if comment exists
+ }

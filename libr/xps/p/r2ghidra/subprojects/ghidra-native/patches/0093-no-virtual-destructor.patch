@@ -1,0 +1,35 @@
+diff --git a/src/decompiler/constseq.hh b/src/decompiler/constseq.hh
+index 0e6a0ba..fff80d5 100644
+--- a/src/decompiler/constseq.hh
++++ b/src/decompiler/constseq.hh
+@@ -126,6 +126,7 @@ public:
+     if (!grouplist.contains(getGroup())) return (Rule *)0;
+     return new RuleStringCopy(getGroup());
+   }
++  virtual ~RuleStringCopy();
+   virtual void getOpList(vector<uint4> &oplist) const;
+   virtual int4 applyOp(PcodeOp *op,Funcdata &data);
+ };
+@@ -137,6 +138,7 @@ public:
+     if (!grouplist.contains(getGroup())) return (Rule *)0;
+     return new RuleStringStore(getGroup());
+   }
++  virtual ~RuleStringStore();
+   virtual void getOpList(vector<uint4> &oplist) const;
+   virtual int4 applyOp(PcodeOp *op,Funcdata &data);
+ };
+diff --git a/src/decompiler/coreaction.cc b/src/decompiler/coreaction.cc
+index a4e6a09..e9950c1 100644
+--- a/src/decompiler/coreaction.cc
++++ b/src/decompiler/coreaction.cc
+@@ -22,6 +22,10 @@
+ 
+ namespace ghidra {
+ 
++RuleStringCopy::~RuleStringCopy() {}
++
++RuleStringStore::~RuleStringStore() {}
++
+ /// \brief A stack equation
+ struct StackEqn {
+   int4 var1;			///< Variable with 1 coefficient

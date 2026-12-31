@@ -1,0 +1,30 @@
+diff --git a/src/decompiler/loadimage.hh b/src/decompiler/loadimage.hh
+index 76dce9b..2df840a 100644
+--- a/src/decompiler/loadimage.hh
++++ b/src/decompiler/loadimage.hh
+@@ -21,6 +21,10 @@
+ 
+ #include "address.hh"
+ 
++#ifdef LoadImage
++#undef LoadImage
++#endif
++
+ namespace ghidra {
+ 
+ /// \brief Exception indicating data was not available
+diff --git a/src/decompiler/sleigh.hh b/src/decompiler/sleigh.hh
+index 8fabcd2..ba85de3 100644
+--- a/src/decompiler/sleigh.hh
++++ b/src/decompiler/sleigh.hh
+@@ -21,6 +21,10 @@
+ 
+ #include "sleighbase.hh"
+ 
++#ifdef LoadImage
++#undef LoadImage
++#endif
++
+ namespace ghidra {
+ 
+ class LoadImage;

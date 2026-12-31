@@ -1,3 +1,1 @@
-[submodule "libr/xps/p/r2ghidra"]
-	path = libr/xps/p/r2ghidra
-	url = https://github.com/radareorg/r2ghidra.git
+# Ghidra bridge dependencies are vendored in this repository.
