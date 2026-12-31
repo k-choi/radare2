@@ -321,4 +321,4 @@ under its own license:
   License 2.0 (statically linked; this is the native portion of the
   Ghidra decompiler that r2ghidra is built around).
 * [zlib](https://zlib.net/) — zlib License (vendored under
-  `subprojects/ghidra-native/subprojects/zlib`).
+  `subprojects/zlib`).

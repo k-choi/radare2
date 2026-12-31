@@ -1,5 +1,5 @@
 # zlib source is pinned in ghidra-native; keep its build output separate.
-ZLIB_SOURCE=$(CURDIR)/ghidra-native/subprojects/zlib
+ZLIB_SOURCE=$(CURDIR)/zlib
 ZLIB_BUILD=$(CURDIR)/build/zlib
 
 .PHONY: zlib zlib_all zlib_clean

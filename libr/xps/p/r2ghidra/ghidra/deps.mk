@@ -9,7 +9,7 @@ ZLIB_LDFLAGS=-Wl,-Bsymbolic ../subprojects/build/zlib/libz.a
 else
 ZLIB_LDFLAGS=../subprojects/build/zlib/libz.a
 endif
-ZLIB_CFLAGS=-I../subprojects/ghidra-native/subprojects/zlib
+ZLIB_CFLAGS=-I../subprojects/zlib
 
 # GHIDRA_HOME=../ghidra/ghidra/
 # GHIDRA_DECOMPILER=$(GHIDRA_HOME)/Ghidra/Features/Decompiler/src/decompile/cpp
