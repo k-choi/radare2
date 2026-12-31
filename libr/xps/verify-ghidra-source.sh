@@ -21,10 +21,6 @@ if [ "$#" -gt 0 ]; then
 			release_zip=$1
 			shift
 			;;
-		*)
-			task=$1
-			shift
-			;;
 	esac
 fi
 if [ "$#" -gt 0 ]; then
